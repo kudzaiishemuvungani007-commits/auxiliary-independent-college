@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Staff Admin Portal | Auxiliary Independent College</title>
+  <link rel="icon" type="image/jpeg" href="../assets/logo.jpg" />
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body class="admin-body">
+  <div class="admin-gate" id="loginGate">
+    <div class="gate-card">
+      <img src="../assets/logo.jpg" alt="Crest" />
+      <h2>Auxiliary Independent College</h2>
+      <p>Mabelreign Staff &amp; Admissions Admin Portal</p>
+      <form id="adminLoginForm">
+        <div class="form-group"><label for="admUser">Username or Email</label><input type="text" id="admUser" placeholder="admin" required /></div>
+        <div class="form-group"><label for="admPass">Password</label><input type="password" id="admPass" placeholder="••••••••" required /></div>
+        <button type="submit" class="btn-primary full-btn">Sign In to Dashboard</button>
+      </form>
+      <a href="../index.html" class="back-link">← Back to Main Website</a>
+    </div>
+  </div>
+
+  <div class="admin-gate hidden" id="setupGate">
+    <div class="gate-card">
+      <h2>🔐 First-Time Security Setup</h2>
+      <p>Set your custom admin username and a new strong password before entering the dashboard.</p>
+      <form id="adminSetupForm">
+        <div class="form-group"><label for="newAdmUser">Custom Username</label><input type="text" id="newAdmUser" placeholder="e.g. auxiliary_admin" required /></div>
+        <div class="form-group"><label for="newAdmPass">New Password (min 8 chars)</label><input type="password" id="newAdmPass" minlength="8" required /></div>
+        <button type="submit" class="btn-primary full-btn">Save &amp; Open Dashboard</button>
+      </form>
+    </div>
+  </div>
+  <div class="admin-app hidden" id="adminApp">
+    <header class="admin-bar">
+      <div class="admin-brand"><img src="../assets/logo.jpg" alt="Crest" /><strong>AUXILIARY ADMIN PORTAL</strong></div>
+      <div class="admin-actions"><a href="../index.html" target="_blank">View Live Site ↗</a><button type="button" id="logoutBtn" class="btn-logout">Log Out</button></div>
+    </header>
+
+    <div class="container admin-wrap">
+      <div class="admin-tabs">
+        <button type="button" class="atab active" data-pane="pane-apps">📋 Applications</button>
+        <button type="button" class="atab" data-pane="pane-general">💳 Fees, Bursar &amp; Countdown</button>
+        <button type="button" class="atab" data-pane="pane-academics">📚 Subjects &amp; Transport</button>
+        <button type="button" class="atab" data-pane="pane-gallery">📸 Gallery Photos</button>
+        <button type="button" class="atab" data-pane="pane-news">📰 News, Dates &amp; PDFs</button>
+        <button type="button" class="atab" data-pane="pane-reviews">💬 Parent Feedback</button>
+        <button type="button" class="atab" data-pane="pane-staff">🎓 Leadership &amp; FAQ</button>
+      </div>
+
+      <div class="apane active" id="pane-apps">
+        <div class="admin-card">
+          <h3>📋 Online Student Applications (Live Leads &amp; Status Tracking)</h3>
+          <p class="muted-note">Update admission status so parents can track their AIC-2027 reference code on the live site.</p>
+          <div class="admin-list" id="adminAppsList"></div>
+        </div>
+      </div>
+
+      <div class="apane" id="pane-general">
+        <div class="admin-card">
+          <h3>📢 Announcement Ticker, Countdown &amp; Contacts</h3>
+          <div class="form-grid">
+            <div class="form-group full"><label for="cfgTicker">Live Ticker Banner</label><input type="text" id="cfgTicker" /></div>
+            <div class="form-group"><label for="cfgCdTitle">Countdown Title</label><input type="text" id="cfgCdTitle" /></div>
+            <div class="form-group"><label for="cfgCdDate">Countdown Target Date (YYYY-MM-DD)</label><input type="date" id="cfgCdDate" /></div>
+            <div class="form-group"><label for="cfgPhones">College Phones</label><input type="text" id="cfgPhones" /></div>
+            <div class="form-group"><label for="cfgWa">Admissions WhatsApp (263...)</label><input type="text" id="cfgWa" /></div>
+            <div class="form-group"><label for="cfgHours">Opening Hours</label><input type="text" id="cfgHours" /></div>
+            <div class="form-group"><label for="cfgFb">Facebook URL</label><input type="url" id="cfgFb" /></div>
+            <div class="form-group"><label for="cfgIg">Instagram URL</label><input type="url" id="cfgIg" /></div>
+          </div>
+        </div>
+        <div class="admin-card">
+          <h3>💳 Tuition Fees (Updates Everywhere), Bursar &amp; Banking Details</h3>
+          <div class="form-grid">
+            <div class="form-group"><label for="feeOTerm">O-Level Term ($)</label><input type="number" id="feeOTerm" /></div>
+            <div class="form-group"><label for="feeATerm">A-Level Term ($)</label><input type="number" id="feeATerm" /></div>
+            <div class="form-group"><label for="feeMonthly">Monthly Plan ($/mo)</label><input type="number" id="feeMonthly" /></div>
+            <div class="form-group"><label for="feeNfO">Non-Formal O-Level ($)</label><input type="number" id="feeNfO" /></div>
+            <div class="form-group"><label for="feeNfA">Non-Formal A-Level ($)</label><input type="number" id="feeNfA" /></div>
+            <div class="form-group"><label for="bursarName">Bursar Name</label><input type="text" id="bursarName" /></div>
+            <div class="form-group"><label for="bursarPhone">Bursar Phone</label><input type="text" id="bursarPhone" /></div>
+            <div class="form-group"><label for="bursarWa">Bursar WhatsApp (263...)</label><input type="text" id="bursarWa" /></div>
+            <div class="form-group full"><label for="cfgPayMethods">Payment Methods / Banking Details</label><textarea id="cfgPayMethods" rows="3"></textarea></div>
+          </div>
+          <button type="button" class="btn-primary save-cfg-btn mt-14">💾 Save General, Countdown &amp; Fee Settings</button>
+        </div>
+      </div>
+
+      <div class="apane" id="pane-academics">
+        <div class="admin-card">
+          <h3>📚 Subjects &amp; Transport Routes</h3>
+          <div class="form-group"><label for="cfgOSubjects">O-Level Subjects (one per line)</label><textarea id="cfgOSubjects" rows="6"></textarea></div>
+          <div class="form-group mt-14"><label for="cfgASubjects">A-Level Subjects (one per line)</label><textarea id="cfgASubjects" rows="6"></textarea></div>
+          <div class="form-group mt-14"><label for="cfgTransport">Transport Routes (Suburb | MonthlyPrice)</label><textarea id="cfgTransport" rows="4"></textarea></div>
+          <button type="button" class="btn-primary save-cfg-btn mt-14">💾 Save Subjects &amp; Transport</button>
+        </div>
+      </div>
+
+      <div class="apane" id="pane-gallery">
+        <div class="admin-card">
+          <h3>📸 Upload School Gallery Photo</h3>
+          <form id="galleryUploadForm" class="form-grid">
+            <div class="form-group"><label for="galTitle">Photo Title *</label><input type="text" id="galTitle" required /></div>
+            <div class="form-group"><label for="galCategory">Category *</label><select id="galCategory"><option>Classrooms &amp; Labs</option><option>Sports &amp; Clubs</option><option>Events</option></select></div>
+            <div class="form-group"><label for="galFile">Select Photo *</label><input type="file" id="galFile" accept="image/*" required /></div>
+            <div class="form-group"><label for="galCaption">Caption</label><input type="text" id="galCaption" /></div>
+            <div class="form-group full"><button type="submit" class="btn-primary">⬆️ Upload Photo to Gallery</button></div>
+          </form>
+        </div>
+        <div class="admin-list" id="adminGalleryList"></div>
+      </div>
+      <div class="apane" id="pane-news">
+        <div class="admin-card">
+          <h3>📄 Upload Official College Download (PDF Prospectus / Fee Sheet)</h3>
+          <form id="pdfUploadForm" class="form-grid">
+            <div class="form-group"><label for="pdfTitle">Document Title *</label><input type="text" id="pdfTitle" placeholder="e.g. 2027 Official Prospectus & Fee Structure" required /></div>
+            <div class="form-group"><label for="pdfFile">Select PDF File *</label><input type="file" id="pdfFile" accept=".pdf,application/pdf" required /></div>
+            <div class="form-group full"><button type="submit" class="btn-primary">⬆️ Upload PDF to Downloads</button></div>
+          </form>
+          <div class="admin-list mt-14" id="adminDownloadsList"></div>
+        </div>
+        <div class="admin-card">
+          <h3>📰 Publish News / Event</h3>
+          <form id="newsForm" class="form-grid">
+            <div class="form-group"><label for="newsTitle">Headline *</label><input type="text" id="newsTitle" required /></div>
+            <div class="form-group"><label for="newsDate">Date / Term Label</label><input type="text" id="newsDate" placeholder="e.g. January 2027" /></div>
+            <div class="form-group full"><label for="newsPhoto">Optional Photo</label><input type="file" id="newsPhoto" accept="image/*" /></div>
+            <div class="form-group full"><label for="newsBody">Announcement Details *</label><textarea id="newsBody" rows="3" required></textarea></div>
+            <div class="form-group full"><button type="submit" class="btn-primary">📢 Publish News</button></div>
+          </form>
+        </div>
+        <div class="admin-card">
+          <h3>📅 Important Term &amp; Exam Dates (Format: Title | Date)</h3>
+          <textarea id="cfgDates" rows="4"></textarea>
+          <button type="button" class="btn-primary save-cfg-btn mt-14">💾 Save Important Dates</button>
+        </div>
+        <div class="admin-list" id="adminNewsList"></div>
+      </div>
+
+      <div class="apane" id="pane-reviews">
+        <div class="admin-card">
+          <h3>💬 Parent &amp; Student Feedback Moderation</h3>
+          <p class="muted-note">Approve submissions so they appear publicly on the main website, or delete spam.</p>
+          <div class="admin-list" id="adminReviewsList"></div>
+        </div>
+      </div>
+
+      <div class="apane" id="pane-staff">
+        <div class="admin-card">
+          <h3>🎓 Mabelreign Director / Principal Profile</h3>
+          <div class="form-grid">
+            <div class="form-group"><label for="cfgPrinName">Director / Principal Name</label><input type="text" id="cfgPrinName" /></div>
+            <div class="form-group"><label for="cfgPrinTitle">Title / Role</label><input type="text" id="cfgPrinTitle" /></div>
+            <div class="form-group"><label for="cfgPrinPhoto">Upload Leadership Photo</label><input type="file" id="cfgPrinPhoto" accept="image/*" /></div>
+            <div class="form-group full"><label for="cfgPrinMsg">Welcome Message</label><textarea id="cfgPrinMsg" rows="3"></textarea></div>
+          </div>
+          <button type="button" class="btn-primary save-cfg-btn mt-14">💾 Save Leadership Profile</button>
+        </div>
+        <div class="admin-card">
+          <h3>❓ Admissions FAQ (Format: Question | Answer)</h3>
+          <textarea id="cfgFaqs" rows="5"></textarea>
+          <button type="button" class="btn-primary save-cfg-btn mt-14">💾 Save FAQs</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../supabase-config.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

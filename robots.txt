@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Sitemap: https://auxiliary-independent-college.netlify.app/sitemap.xml
