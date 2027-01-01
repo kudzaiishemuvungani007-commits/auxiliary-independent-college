@@ -52,6 +52,7 @@
         <button type="button" class="atab" data-pane="pane-news">📰 News, Dates &amp; PDFs</button>
         <button type="button" class="atab" data-pane="pane-reviews">💬 Parent Feedback</button>
         <button type="button" class="atab" data-pane="pane-staff">🎓 Leadership &amp; FAQ</button>
+        <button type="button" class="atab" data-pane="pane-settings">⚙️ Settings</button>
       </div>
 
       <div class="apane active" id="pane-apps">
@@ -90,7 +91,9 @@
             <div class="form-group full"><label for="cfgPayMethods">Payment Methods / Banking Details</label><textarea id="cfgPayMethods" rows="3"></textarea></div>
           </div>
           <button type="button" class="btn-primary save-cfg-btn mt-14">💾 Save General, Countdown &amp; Fee Settings</button>
-          <div class="admin-card mt-14">
+      </div>
+      <div class="apane" id="pane-settings">
+<div class="admin-card">
 <h3>🔐 MFA Security</h3>
 <p>Protect admin login with Google Authenticator.</p>
 <button type="button" id="mfaEnrollBtn" class="btn-primary">Set Up MFA</button>
@@ -99,9 +102,7 @@
 <button type="button" id="mfaVerifyBtn" class="btn-primary">Verify Code</button>
 <p id="mfaMsg"></p>
 </div>
-        </div>
-      </div>
-
+</div>
       <div class="apane" id="pane-academics">
         <div class="admin-card">
           <h3>📚 Subjects &amp; Transport Routes</h3>
