@@ -17,7 +17,7 @@
       <h2>Auxiliary Independent College</h2>
       <p>Mabelreign Staff &amp; Admissions Admin Portal</p>
       <form id="adminLoginForm">
-        <div class="form-group"><label for="admUser">Username or Email</label><input type="text" id="admUser" placeholder="admin" required autocomplete="username" /></div>
+        <div class="form-group"><label for="admUser">Admin Email</label><input type="email" id="admUser" placeholder="you@example.com" required autocomplete="email" /></div>
         <div class="form-group mt-14"><label for="admPass">Password</label><input type="password" id="admPass" placeholder="••••••••" required autocomplete="current-password" /></div>
         <button type="submit" class="btn-primary full-btn mt-14">Sign In to Dashboard</button>
       </form>
@@ -29,9 +29,9 @@
     <div class="gate-card">
       <img src="../assets/logo.jpg" alt="Crest" />
       <h2>🔐 First-Time Security Setup</h2>
-      <p>Set your custom admin username and a new strong password before entering the dashboard.</p>
+      <p>Set a new strong password before entering the dashboard.</p>
       <form id="adminSetupForm">
-        <div class="form-group"><label for="newAdmUser">Custom Username</label><input type="text" id="newAdmUser" placeholder="e.g. auxiliary_admin" required autocomplete="username" /></div>
+        
         <div class="form-group mt-14"><label for="newAdmPass">New Password (min 8 chars)</label><input type="password" id="newAdmPass" minlength="8" required autocomplete="new-password" /></div>
         <button type="submit" class="btn-primary full-btn mt-14">Save &amp; Open Dashboard</button>
       </form>
@@ -188,3 +188,4 @@
   <script src="admin.js"></script>
 </body>
 </html>
+

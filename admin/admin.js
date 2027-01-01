@@ -40,12 +40,11 @@ document.getElementById("adminLoginForm").onsubmit = async (e) => {
 };
 document.getElementById("adminSetupForm").onsubmit = async (e) => {
   e.preventDefault();
-  const newUsername = document.getElementById("newAdmUser").value.trim();
-  const newPassword = document.getElementById("newAdmPass").value;
+    const newPassword = document.getElementById("newAdmPass").value;
   await SB.auth.refreshSession();
   const { error: pwErr } = await SB.auth.updateUser({ password: newPassword });
   if (pwErr && !pwErr.message.toLowerCase().includes("different")) return alert("Password update error: " + pwErr.message + " Log out, log in again, retry.");
-  CFG.adminUsername = newUsername;
+  delete CFG.adminUsername;
   CFG.adminConfigured = true;
   const { error: dbErr } = await SB.from("site_config").upsert({ id: 1, data: CFG });
   if (dbErr) return alert("Database save error: " + dbErr.message);
@@ -208,3 +207,4 @@ document.getElementById("mfaVerifyBtn").onclick = async () => {
   const { error } = await SB.auth.mfa.verify({ factorId: mfaFactorId, challengeId: c.id, code });
   document.getElementById("mfaMsg").textContent = error ? error.message : "✅ MFA enabled!";
 };
+
