@@ -33,9 +33,8 @@ document.getElementById("adminLoginForm").onsubmit = async (e) => {
   const password = document.getElementById("admPass").value;
   SB = await window.initSupabase();
   const { data: row } = await SB.from("site_config").select("data").eq("id", 1).maybeSingle();
-  const savedUser = row?.data?.adminUsername || "admin";
-  if (userInput !== savedUser && userInput !== window.ADMIN_EMAIL) return alert("Invalid admin username.");
-  const { error } = await SB.auth.signInWithPassword({ email: window.ADMIN_EMAIL, password });
+    if (!userInput.includes("@")) return alert("Enter admin email.");
+  const { error } = await SB.auth.signInWithPassword({ email: userInput.trim().toLowerCase(), password });
   if (error) return alert("Login failed: " + error.message);
   checkSession();
 };

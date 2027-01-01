@@ -1,6 +1,5 @@
 window.SUPABASE_URL = "https://" + ["svazownqcnvvgrjcivhu", "supabase", "co"].join(".");
 window.SUPABASE_ANON_KEY = "sb_publishable_B5TCZBLpTC-aMu5oYXgbQg_lw_YwHck";
-window.ADMIN_EMAIL = ["auxiliaryacademymabel", "gmail.com"].join("@");
 
 window.initSupabase = function () {
   return new Promise((resolve) => {
@@ -19,3 +18,4 @@ window.initSupabase = function () {
     document.head.appendChild(s);
   });
 };
+
