@@ -90,6 +90,15 @@
             <div class="form-group full"><label for="cfgPayMethods">Payment Methods / Banking Details</label><textarea id="cfgPayMethods" rows="3"></textarea></div>
           </div>
           <button type="button" class="btn-primary save-cfg-btn mt-14">💾 Save General, Countdown &amp; Fee Settings</button>
+          <div class="admin-card mt-14">
+<h3>🔐 MFA Security</h3>
+<p>Protect admin login with Google Authenticator.</p>
+<button type="button" id="mfaEnrollBtn" class="btn-primary">Set Up MFA</button>
+<div id="mfaQr"></div>
+<input type="text" id="mfaCode" placeholder="6-digit code" maxlength="6" />
+<button type="button" id="mfaVerifyBtn" class="btn-primary">Verify Code</button>
+<p id="mfaMsg"></p>
+</div>
         </div>
       </div>
 

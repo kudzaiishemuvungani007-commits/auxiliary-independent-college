@@ -182,3 +182,18 @@ document.querySelectorAll(".atab").forEach(t => t.onclick = () => {
 });
 document.getElementById("logoutBtn").onclick = async () => { await SB.auth.signOut(); checkSession(); };
 checkSession();
+let mfaFactorId = "";
+document.getElementById("mfaEnrollBtn").onclick = async () => {
+  const { data, error } = await SB.auth.mfa.enroll({ factorType: "totp" });
+  if (error) { document.getElementById("mfaMsg").textContent = error.message; return; }
+  mfaFactorId = data.id;
+  document.getElementById("mfaQr").innerHTML = `<img src="${data.totp.qr_code}" width="200"><p>${data.totp.secret}</p>`;
+  document.getElementById("mfaMsg").textContent = "Scan QR, then enter code";
+};
+document.getElementById("mfaVerifyBtn").onclick = async () => {
+  const code = document.getElementById("mfaCode").value.trim();
+  const { data: c, error: e1 } = await SB.auth.mfa.challenge({ factorId: mfaFactorId });
+  if (e1) { document.getElementById("mfaMsg").textContent = e1.message; return; }
+  const { error } = await SB.auth.mfa.verify({ factorId: mfaFactorId, challengeId: c.id, code });
+  document.getElementById("mfaMsg").textContent = error ? error.message : "✅ MFA enabled!";
+};
