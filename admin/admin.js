@@ -6,10 +6,10 @@ function showGate(gateId) {
 }
 async function requireMfa() {
   const { data: aal } = await SB.auth.mfa.getAuthenticatorAssuranceLevel();
-  if (!aal || aal.nextLevel !== "aal2" || aal.currentLevel === "aal2") return true
+  if (aal?.currentLevel === "aal2") return true; if (!aal || aal.nextLevel !== "aal2") return false;
   const { data: factors } = await SB.auth.mfa.listFactors();
   const factor = factors?.totp?.find(f => f.status === "verified");
-  if (!factor) return true;
+  if (!factor) return false;
   const code = prompt("Enter 6-digit MFA code");
   if (!code) return false;
   const { error } = await SB.auth.mfa.challengeAndVerify({ factorId: factor.id, code: code.trim() });
@@ -207,4 +207,5 @@ document.getElementById("mfaVerifyBtn").onclick = async () => {
   const { error } = await SB.auth.mfa.verify({ factorId: mfaFactorId, challengeId: c.id, code });
   document.getElementById("mfaMsg").textContent = error ? error.message : "✅ MFA enabled!";
 };
+
 
