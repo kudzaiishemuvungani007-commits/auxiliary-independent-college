@@ -4,11 +4,23 @@ function showGate(gateId) {
   ["loginGate", "setupGate", "adminApp"].forEach(id => document.getElementById(id)?.classList.add("hidden"));
   document.getElementById(gateId)?.classList.remove("hidden");
 }
-async function checkSession() {
+async function requireMfa() {
+  const { data: aal } = await SB.auth.mfa.getAuthenticatorAssuranceLevel();
+  if (!aal || aal.nextLevel !== "aal2" || aal.currentLevel === "aal2") return true
+  const { data: factors } = await SB.auth.mfa.listFactors();
+  const factor = factors?.totp?.find(f => f.status === "verified");
+  if (!factor) return true;
+  const code = prompt("Enter 6-digit MFA code");
+  if (!code) return false;
+  const { error } = await SB.auth.mfa.challengeAndVerify({ factorId: factor.id, code: code.trim() });
+  if (error) { alert("Wrong MFA code"); return false; }
+  return true;
+}async function checkSession() {
   SB = await window.initSupabase();
   if (!SB) return alert("Supabase connection failed. Check supabase-config.js.");
   const { data: { session } } = await SB.auth.getSession();
   if (!session) return showGate("loginGate");
+    if (!(await requireMfa())) { await SB.auth.signOut(); return showGate("loginGate"); }
   const { data: row } = await SB.from("site_config").select("data").eq("id", 1).maybeSingle();
   CFG = row?.data || {};
   if (!CFG.adminConfigured) return showGate("setupGate");
